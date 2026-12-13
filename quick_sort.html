@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Sort | Sorting Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sorting Algorithms</h1>
+        <p>Understanding how different sorting algorithms work</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bubble_sort.html">Bubble Sort</a>
+        <a href="selection_sort.html">Selection Sort</a>
+        <a href="insertion_sort.html">Insertion Sort</a>
+        <a href="merge_sort.html">Merge Sort</a>
+        <a href="quick_sort.html">Quick Sort</a>
+        <a href="heap_sort.html">Heap Sort</a>
+    </nav>
+
+    <main>
+        <article>
+            <section>
+                <h2>Introduction</h2>
+                <p>
+                    Quick Sort is a highly efficient, comparison-based sorting
+                    algorithm that also uses the <strong>Divide and Conquer</strong>
+                    strategy. It works by selecting a 'pivot' element from the array
+                    and partitioning the other elements into two sub-arrays according
+                    to whether they are less than or greater than the pivot.
+                </p>
+                <p>
+                    The sub-arrays are then sorted recursively. Because this process
+                    can be done in-place, Quick Sort is often faster in practice than
+                    other O(n log n) algorithms like Merge Sort.
+                </p>
+                <img src="Quick-sort-example.gif"
+                     alt="Quick Sort visualization">
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+                <p>The algorithm follows these steps:</p>
+                <ol>
+                    <li>Choose an element from the array to serve as the <strong>pivot</strong> (commonly the last, first, or a random element).</li>
+                    <li><strong>Partition</strong> the array: rearrange elements so that all elements smaller than the pivot come before it, and all elements greater come after it.</li>
+                    <li>Place the pivot in its final sorted position between the two partitions.</li>
+                    <li>Recursively apply the above steps to the sub-array of elements with smaller values.</li>
+                    <li>Recursively apply the above steps to the sub-array of elements with greater values.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Example</h2>
+                <p>Consider the following array (choosing the last element as the pivot):</p>
+                <p><code>[5, 3, 8, 4, 2]</code> (Pivot: <code>2</code>)</p>
+
+                <p>
+                    After partitioning around <code>2</code>, all elements greater
+                    than 2 move to its right:
+                </p>
+                <p><code>[2, 3, 8, 4, 5]</code> (<code>2</code> is now in its final position)</p>
+
+                <p>
+                    Next, we partition the right sub-array <code>[3, 8, 4, 5]</code>
+                    using <code>5</code> as the pivot:
+                </p>
+                <p><code>[2, 3, 4, 5, 8]</code> (<code>5</code> is now in its final position, and <code>8</code> is alone on the right)</p>
+
+                <p>
+                    Finally, partitioning <code>[3, 4]</code> with pivot <code>4</code>
+                    leaves all elements sorted:
+                </p>
+                <p><code>[2, 3, 4, 5, 8]</code></p>
+            </section>
+
+            <section>
+                <h2>Pseudocode</h2>
+                <pre><code>function quickSort(array, low, high):
+    if low < high:
+        pivotIndex = partition(array, low, high)
+        quickSort(array, low, pivotIndex - 1)
+        quickSort(array, pivotIndex + 1, high)
+
+function partition(array, low, high):
+    pivot = array[high]
+    i = low - 1
+
+    for j = low to high - 1:
+        if array[j] <= pivot:
+            i = i + 1
+            swap(array[i], array[j])
+
+    swap(array[i + 1], array[high])
+    return i + 1</code></pre>
+            </section>
+
+            <section>
+                <h2>Time and Space Complexity</h2>
+                <table>
+                    <tr>
+                        <th>Complexity</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Time</td>
+                        <td>Best: O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Average: O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Worst: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Space</td>
+                        <td>O(log n)</td>
+                    </tr>
+                </table>
+
+                <p>
+                    The worst-case O(n²) occurs when the pivot chosen is consistently
+                    the smallest or largest element (such as on an already sorted
+                    array when picking the last element). Space complexity is O(log n)
+                    on average due to the recursive call stack.
+                </p>
+            </section>
+
+            <section>
+                <h2>Advantages and Disadvantages</h2>
+                <p>Advantages:</p>
+                <ul>
+                    <li>Very fast in practice due to good cache locality and small inner loops.</li>
+                    <li>In-place sorting: requires only O(log n) stack space rather than an auxiliary array.</li>
+                    <li>Average-case time complexity is O(n log n).</li>
+                </ul>
+
+                <p>Disadvantages:</p>
+                <ul>
+                    <li>Worst-case time complexity is O(n²) if poor pivots are consistently chosen.</li>
+                    <li>Not stable: equal elements may change their relative order during partitioning.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Other Sorting Algorithms</h2>
+                <ul>
+                    <li><a href="bubble_sort.html">Bubble Sort</a></li>
+                    <li><a href="selection_sort.html">Selection Sort</a></li>
+                    <li><a href="insertion_sort.html">Insertion Sort</a></li>
+                    <li><a href="merge_sort.html">Merge Sort</a></li>
+                    <li><a href="heap_sort.html">Heap Sort</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>Sorting Algorithms Guide</p>
+    </footer>
+
+</body>
+</html>

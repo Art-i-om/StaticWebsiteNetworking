@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selection Sort</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sorting Algorithms</h1>
+        <p>Understanding how different sorting algorithms work</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bubble_sort.html">Bubble Sort</a>
+        <a href="selection_sort.html">Selection Sort</a>
+        <a href="insertion_sort.html">Insertion Sort</a>
+        <a href="merge_sort.html">Merge Sort</a>
+        <a href="quick_sort.html">Quick Sort</a>
+        <a href="heap_sort.html">Heap Sort</a>
+    </nav>
+
+    <main>
+        <article>
+            <section>
+                <h2>Introduction</h2>
+                <p>
+                    Selection Sort is a simple comparison-based sorting
+                    algorithm. It repeatedly finds the smallest element
+                    in the unsorted part of an array and moves it to the
+                    beginning of that part.
+                </p>
+                <p>
+                    The algorithm divides the array into two parts:
+                    a sorted portion and an unsorted portion.
+                </p>
+
+                <img src="Selection-sort-example.gif"
+                     alt="Selection Sort visualization">
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+                <p>The algorithm follows these steps:</p>
+                <ol>
+                    <li>Start with the first element of the array.</li>
+                    <li>Assume it is the smallest element.</li>
+                    <li>Compare it with every other element in the unsorted portion.</li>
+                    <li>Find the actual smallest element.</li>
+                    <li>Swap it with the first element of the unsorted portion.</li>
+                    <li>Repeat until the entire array is sorted.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Example</h2>
+                <p>Consider the following array:</p>
+                <p><code>[29, 10, 14, 37, 13]</code></p>
+
+                <p>
+                    During the first pass, the algorithm finds that
+                    10 is the smallest element. It swaps 10 with 29:
+                </p>
+                <p><code>[10, 29, 14, 37, 13]</code></p>
+
+                <p>
+                    During the second pass, it finds 13 as the smallest
+                    element in the remaining unsorted portion:
+                </p>
+                <p><code>[10, 13, 14, 37, 29]</code></p>
+
+                <p>
+                    The algorithm continues until the array becomes:
+                </p>
+                <p><code>[10, 13, 14, 29, 37]</code></p>
+            </section>
+
+            <section>
+                <h2>Pseudocode</h2>
+                <pre>
+                    <code>
+for i = 0 to n - 2:
+    minIndex = i
+
+    for j = i + 1 to n - 1:
+        if array[j] &lt; array[minIndex]:
+            minIndex = j
+
+            swap(array[i], array[minIndex])
+                    </code>
+                </pre>
+            </section>
+
+            <section>
+                <h2>Time and Space Complexity</h2>
+                <table>
+                    <tr>
+                        <th>Complexity</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Time</td>
+                        <td>Best: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Average: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Worst: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Space</td>
+                        <td>O(1)</td>
+                    </tr>
+                </table>
+
+                <p>
+                    Selection Sort always performs approximately
+                    n²/2 comparisons, regardless of the initial order
+                    of the elements.
+                </p>
+            </section>
+
+            <section>
+                <h2>Advantages and Disadvantages</h2>
+                <p>Advantages:</p>
+                <ul>
+                    <li>Easy to understand and implement.</li>
+                    <li>Requires only O(1) additional space.</li>
+                    <li>Performs relatively few swaps.</li>
+                </ul>
+
+                <p>Disadvantages:</p>
+                <ul>
+                    <li>Has O(n²) time complexity in every case.</li>
+                    <li>Not efficient for large datasets.</li>
+                    <li>Does not preserve the relative order of equal elements
+                        in its standard implementation.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Other Sorting Algorithms</h2>
+                <ul>
+                    <li><a href="bubble_sort.html">Bubble Sort</a></li>
+                    <li><a href="insertion_sort.html">Insertion Sort</a></li>
+                    <li><a href="merge_sort.html">Merge Sort</a></li>
+                    <li><a href="quick_sort.html">Quick Sort</a></li>
+                    <li><a href="heap_sort.html">Heap Sort</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>Sorting Algorithms Guide</p>
+    </footer>
+</body>
+</html>

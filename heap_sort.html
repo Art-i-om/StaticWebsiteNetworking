@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heap Sort | Sorting Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sorting Algorithms</h1>
+        <p>Understanding how different sorting algorithms work</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bubble_sort.html">Bubble Sort</a>
+        <a href="selection_sort.html">Selection Sort</a>
+        <a href="insertion_sort.html">Insertion Sort</a>
+        <a href="merge_sort.html">Merge Sort</a>
+        <a href="quick_sort.html">Quick Sort</a>
+        <a href="heap_sort.html">Heap Sort</a>
+    </nav>
+
+    <main>
+        <article>
+            <section>
+                <h2>Introduction</h2>
+                <p>
+                    Heap Sort is a comparison-based sorting algorithm that utilizes a
+                    binary heap data structure. It can be thought of as an improved
+                    version of Selection Sort: like Selection Sort, it divides its
+                    input into a sorted and an unsorted region, and iteratively shrinks
+                    the unsorted region by extracting the largest element.
+                </p>
+                <p>
+                    However, instead of linearly scanning the unsorted region to find
+                    the maximum, Heap Sort maintains the unsorted region in a
+                    <strong>Max-Heap</strong> to find the largest element in O(log n) time.
+                </p>
+                <img src="Heap-sort-example.gif"
+                     alt="Heap Sort visualization">
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+                <p>The algorithm follows these steps:</p>
+                <ol>
+                    <li>Build a <strong>Max-Heap</strong> from the input array so that the largest element is at the root (index 0).</li>
+                    <li>Swap the root element (the largest value) with the last element of the heap.</li>
+                    <li>Reduce the effective size of the heap by 1, locking the largest element in its final sorted position at the end.</li>
+                    <li>Restore the Max-Heap property by calling <strong>heapify</strong> on the new root.</li>
+                    <li>Repeat steps 2–4 until the heap size is reduced to 1.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Example</h2>
+                <p>Consider the following array:</p>
+                <p><code>[5, 3, 8, 4, 2]</code></p>
+
+                <p>
+                    First, we rearrange the array into a Max-Heap (largest element at the front):
+                </p>
+                <p><code>[8, 4, 5, 3, 2]</code></p>
+
+                <p>
+                    Swap the root (<code>8</code>) with the last element (<code>2</code>),
+                    and heapify the remaining elements:
+                </p>
+                <p><code>[5, 4, 2, 3 | 8]</code></p>
+
+                <p>
+                    Swap the new root (<code>5</code>) with the end of the heap (<code>3</code>),
+                    and heapify again:
+                </p>
+                <p><code>[4, 3, 2 | 5, 8]</code></p>
+
+                <p>
+                    Continuing this process for the remaining elements yields the
+                    sorted array:
+                </p>
+                <p><code>[2, 3, 4, 5, 8]</code></p>
+            </section>
+
+            <section>
+                <h2>Pseudocode</h2>
+                <pre><code>function heapSort(array):
+    n = length(array)
+
+    // Build max-heap
+    for i = (n / 2) - 1 down to 0:
+        heapify(array, n, i)
+
+    // Extract elements from heap one by one
+    for i = n - 1 down to 1:
+        swap(array[0], array[i])
+        heapify(array, i, 0)
+
+function heapify(array, heapSize, rootIndex):
+    largest = rootIndex
+    left = 2 * rootIndex + 1
+    right = 2 * rootIndex + 2
+
+    if left < heapSize and array[left] > array[largest]:
+        largest = left
+
+    if right < heapSize and array[right] > array[largest]:
+        largest = right
+
+    if largest != rootIndex:
+        swap(array[rootIndex], array[largest])
+        heapify(array, heapSize, largest)</code></pre>
+            </section>
+
+            <section>
+                <h2>Time and Space Complexity</h2>
+                <table>
+                    <tr>
+                        <th>Complexity</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Time</td>
+                        <td>Best: O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Average: O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Worst: O(n log n)</td>
+                    </tr>
+                    <tr>
+                        <td>Space</td>
+                        <td>O(1)</td>
+                    </tr>
+                </table>
+
+                <p>
+                    Building the initial heap takes O(n) time, and each of the n - 1
+                    extractions takes O(log n) time to restore the heap property,
+                    giving a consistent O(n log n) complexity. Because the heap is
+                    represented directly inside the input array, space complexity is O(1).
+                </p>
+            </section>
+
+            <section>
+                <h2>Advantages and Disadvantages</h2>
+                <p>Advantages:</p>
+                <ul>
+                    <li>Guaranteed O(n log n) time complexity in best, average, and worst cases.</li>
+                    <li>In-place sorting: requires only O(1) additional memory.</li>
+                    <li>No risk of quadratic O(n²) degradation like Quick Sort.</li>
+                </ul>
+
+                <p>Disadvantages:</p>
+                <ul>
+                    <li>Not stable: equal elements may not retain their original relative order.</li>
+                    <li>Often slower than Quick Sort in practice due to poor cache locality (jumping around indices in the array).</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Other Sorting Algorithms</h2>
+                <ul>
+                    <li><a href="bubble_sort.html">Bubble Sort</a></li>
+                    <li><a href="selection_sort.html">Selection Sort</a></li>
+                    <li><a href="insertion_sort.html">Insertion Sort</a></li>
+                    <li><a href="merge_sort.html">Merge Sort</a></li>
+                    <li><a href="quick_sort.html">Quick Sort</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>Sorting Algorithms Guide</p>
+    </footer>
+
+</body>
+</html>

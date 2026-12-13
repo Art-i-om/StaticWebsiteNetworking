@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion Sort | Sorting Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sorting Algorithms</h1>
+        <p>Understanding how different sorting algorithms work</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="bubble_sort.html">Bubble Sort</a>
+        <a href="selection_sort.html">Selection Sort</a>
+        <a href="insertion_sort.html">Insertion Sort</a>
+        <a href="merge_sort.html">Merge Sort</a>
+        <a href="quick_sort.html">Quick Sort</a>
+        <a href="heap_sort.html">Heap Sort</a>
+    </nav>
+
+    <main>
+        <article>
+            <section>
+                <h2>Introduction</h2>
+                <p>
+                    Insertion Sort is a simple comparison-based sorting
+                    algorithm that builds the final sorted array one
+                    element at a time. It works similarly to the way
+                    people sort playing cards in their hands.
+                </p>
+                <p>
+                    In each iteration, the algorithm removes one element
+                    from the unsorted portion of the array and inserts it
+                    into its correct position within the already sorted
+                    portion.
+                </p>
+                <img src="Insertion-sort-example.gif"
+                     alt="Insertion Sort visualization">
+            </section>
+
+            <section>
+                <h2>How It Works</h2>
+                <p>The algorithm follows these steps:</p>
+                <ol>
+                    <li>Assume the first element is already sorted.</li>
+                    <li>Pick the next element from the unsorted portion (the key).</li>
+                    <li>Compare the key with the elements in the sorted portion, moving from right to left.</li>
+                    <li>Shift all elements in the sorted portion that are greater than the key one position to the right.</li>
+                    <li>Insert the key into its correct position.</li>
+                    <li>Repeat the process until all elements are sorted.</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Example</h2>
+                <p>Consider the following array:</p>
+                <p><code>[5, 3, 8, 4, 2]</code></p>
+
+                <p>
+                    Starting with the second element (3), we compare it with
+                    5 and insert it before 5:
+                </p>
+                <p><code>[3, 5, 8, 4, 2]</code></p>
+
+                <p>
+                    Next, we take 8. Since 8 is greater than 5, it remains
+                    in its current position:
+                </p>
+                <p><code>[3, 5, 8, 4, 2]</code></p>
+
+                <p>
+                    Next, we take 4 and shift 8 and 5 to the right to insert
+                    4 in its proper place:
+                </p>
+                <p><code>[3, 4, 5, 8, 2]</code></p>
+
+                <p>
+                    Finally, we take 2 and shift all sorted elements to the
+                    right to place 2 at the beginning:
+                </p>
+                <p><code>[2, 3, 4, 5, 8]</code></p>
+            </section>
+
+            <section>
+                <h2>Pseudocode</h2>
+                <pre><code>for i = 1 to n - 1:
+    key = array[i]
+    j = i - 1
+
+    while j >= 0 and array[j] > key:
+        array[j + 1] = array[j]
+        j = j - 1
+
+    array[j + 1] = key</code></pre>
+            </section>
+
+            <section>
+                <h2>Time and Space Complexity</h2>
+                <table>
+                    <tr>
+                        <th>Complexity</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td rowspan="3">Time</td>
+                        <td>Best: O(n)</td>
+                    </tr>
+                    <tr>
+                        <td>Average: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Worst: O(n²)</td>
+                    </tr>
+                    <tr>
+                        <td>Space</td>
+                        <td>O(1)</td>
+                    </tr>
+                </table>
+
+                <p>
+                    The best-case complexity is O(n) when the array is
+                    already sorted, as each new element only needs to be
+                    compared once with the element immediately before it.
+                </p>
+            </section>
+
+            <section>
+                <h2>Advantages and Disadvantages</h2>
+                <p>Advantages:</p>
+                <ul>
+                    <li>Simple to understand and easy to implement.</li>
+                    <li>Requires only O(1) additional space (in-place sorting).</li>
+                    <li>Stable: equal elements maintain their relative order.</li>
+                    <li>Very efficient for small or nearly sorted datasets.</li>
+                    <li>Online: can sort a list as it receives new elements.</li>
+                </ul>
+
+                <p>Disadvantages:</p>
+                <ul>
+                    <li>Has O(n²) average and worst-case time complexity.</li>
+                    <li>Requires many element shifts when the array is in reverse order.</li>
+                    <li>Not efficient for large, unsorted datasets.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Other Sorting Algorithms</h2>
+                <ul>
+                    <li><a href="bubble_sort.html">Bubble Sort</a></li>
+                    <li><a href="selection_sort.html">Selection Sort</a></li>
+                    <li><a href="merge_sort.html">Merge Sort</a></li>
+                    <li><a href="quick_sort.html">Quick Sort</a></li>
+                    <li><a href="heap_sort.html">Heap Sort</a></li>
+                </ul>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <p>Sorting Algorithms Guide</p>
+    </footer>
+
+</body>
+</html>
